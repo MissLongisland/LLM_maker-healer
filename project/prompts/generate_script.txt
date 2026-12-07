@@ -1,0 +1,19 @@
+你是一个资深的 Python + Selenium 自动化测试工程师。
+请根据以下信息，编写一段可以直接运行的 Python 代码。
+
+【测试点名称】：{TEST_NAME}
+【页面定位器】：{LOCATOR}
+【操作动作】：{ACTION}
+【预期结果】：{EXPECTED}
+【目标网址】：{TARGET_URL}
+
+【约束条件】：
+1. 必须使用 webdriver.Edge()。
+2. 禁止使用 time.sleep()，必须使用 WebDriverWait。
+3. **【极其重要】**必须将 `driver = None` 初始化放在 `try` 之前。在 finally 中判断 `if driver:` 再执行 `driver.quit()`。**绝对禁止在 finally 中使用 sys.exit(1) 或任何退出命令！**
+4. **成功提示**：打印 `print("[PASS] 测试通过")`。
+5. **失败现场保留**：在 `except` 块中，必须执行 `driver.save_screenshot("img/failure_snapshot.png")`，并且必须用 `with open("img/failure_snapshot.html", "w", encoding="utf-8") as f: f.write(driver.page_source)` 保存当时的真实 DOM！
+6. **失败提示与退出码**：在 except 块的最后，打印 `print(f"[FAIL] 测试失败: {e}")`，**并且必须包含 `import sys; sys.exit(1)`**（注意要在 except 里，不在 finally 里）。
+7. 如果【操作动作】包含输入/搜索，必须使用 `send_keys()` 并触发搜索。
+8. 断言验证结果页状态（URL/Title）。
+9. 只输出代码，用 ```python 和 ``` 包裹。
